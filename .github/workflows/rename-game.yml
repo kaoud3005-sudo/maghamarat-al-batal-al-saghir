@@ -1,0 +1,17 @@
+name: Rename game file
+on: push
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f mgmr-lbtl-lsgyr.html ]; then
+            git mv mgmr-lbtl-lsgyr.html index.html
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Rename game file to index.html"
+            git push
+          fi
